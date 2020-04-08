@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+
+/* font used for page */
+
+html {
+	font-family: "Open Sans", sans-serif;
+	font-size: 8pt;
+}
+
+.body {
+	margin: 0;
+	padding: 0;
+}
+
+@page {
+	size: A4;
+	margin: 4cm, 2cm, 3cm, 2cm;
+	padding: 0;
+	@top-left {content: element(top-left);}
+	@top-right {content: element(top-right);}
+    @bottom-center {content: element(footer);}
+}
+
+.top-left {
+	vertical-align: bottom;
+	text-align: left;
+	display: block;
+	position: running(top-left);
+}
+
+thead {
+	position: running;
+}
+
+.top-right {
+	vertical-align: bottom;
+	text-align: right;
+	font-weight: bold;
+	display: block;
+	position: running(top-right);
+}
+
+.footer {
+	position: running(footer);
+	text-align: right;
+}
+
+.pagenumber:before {
+	content: counter(page);
+}
+
+.pagecount:before {
+	content: counter(pages);
+}
+
+.title {
+	display: block;
+	margin-top: 0.5cm;
+	position: running(title);
+	width: 100%;
+}
+
+.content {	
+	padding: 0;
+}
+
+/* Account information at the beginning of report */
+.accinfo table {
+    margin: 0;
+	table-layout: fixed;
+	width: 100%;
+	border: solid black thin;
+	width: 100%;
+}
+
+.accinfo td {
+	padding: 1pt;
+}
+
+/* Movements information table next after account information */
+.movements {
+	padding-bottom: 2em;
+	font-size: 6pt;
+}
+
+.movements table {
+	border: solid black thin;
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 1em;
+}
+
+.movements th {
+	border: solid black thin;
+	text-align: center;
+	background-color: #b3e6ff;
+}
+
+.movements td {
+	border: solid black thin;
+	text-align: center;
+}
+
+.movements td.money {
+	text-align: right;
+}
+
+.movements td.details {
+	text-align: left;
+}
+</style>
+</head>
+<body>
+
+
+
+	<div class="top-left">
+		<img width="5cm"
+			src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOQAAAA6AgMAAADdDR1BAAAADFBMVEX///8rbLAaNl0AAADqUl/DAAAACXBIWXMAABDrAAAQ6wFQlOh8AAABI0lEQVR42u2VPYrDMBCFv4gUQqdQGXSejUnpoww5iUoj73nMljqFUSW2cRz/xMZJt4teJcx7vJk3YwkKCgBOXMdz+5ZSfexZlP9LeR5353qA7SqZKScVNHSyYBufb4eqvbzgyAFlvq0b78Vu9TntMIusHOLhbIMnGO88JoyfGty9AZxsKqM1aPBaNB55sJRwUYDIjqftFHSqUyrXFsBCJZYeQeW9eUrlBAkSdEoaMNJlIsRQodPGPDdgCfRDPfsJzdPt6wlL3trbpHWuV8rlPLHRVRCW4mfhH/4rUW8mpKRycs+PKhOAfnolteWpmkx0zbCJykfA+JTM0F9mtglt236P2h/6YQJQD7w6MyZkp69DC6evP/E6nA/eQOWOL8qCgn38ArgAWI3lA5CqAAAAAElFTkSuQmCC" />
+		<p>Demo Bank Limited, sample statement with fictional data</p>
+	</div>
+	
+	<div class="top-right">COMPUTER GENERATED COPY</div>
+	
+	<div class="footer">
+		<h2 style="text-align: center;">** END OF REPORT **</h2>
+	</div>
+
+	<div class="content">
+		<div class="accinfo">
+			<table>
+				<tr>
+					<td width="20%">Account name:</td>
+					<td width="20%">{{account.accountName}}</td>
+					<td width="15%">Branch name:</td>
+					<td width="15%">{{branch.branchName}}</td>
+					<td width="15%">Statement date:</td>
+					<td width="15%">{{account.statementDate}}</td>
+				</tr>
+				<tr>
+					<td>Account number:</td>
+					<td>{{account.accountNumber}}</td>
+					<td>Branch number:</td>
+					<td>{{account.branchNumber}}</td>
+					<td>Statement number:</td>
+					<td>{{account.statementNumber}}</td>
+				</tr>
+				<tr>
+					<td>VAT registration</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="movements">
+			<table>
+				<thead>
+					<tr>
+						<th width="50%">Details</th>
+						<th width="10%">Service fee</th>
+						<th width="10%">Debit</th>
+						<th width="10%">Credit</th>
+						<th width="10%">Date</th>
+						<th width="10%">Balance</th>
+					</tr>
+				</thead>
+				<tbody>
+					{{#movements}}
+					<tr>
+						<td class="details">{{details}}</td>
+						<td class="money">{{serviceFee}}</td>
+						<td class="money">{{debit}}</td>
+						<td class="money">{{credit}}</td>
+						<td>{{date}}</td>
+						<td class="money">{{balance}}</td>
+					</tr>
+					{{/movements}}
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+</body>
+</html>
